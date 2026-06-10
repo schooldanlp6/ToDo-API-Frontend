@@ -14,10 +14,21 @@ export const unstable_settings = {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
+//Main Header always shown
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{ contentStyle: {paddingHorizontal: 16}, headerRight: ({tintColor}) => <Pressable onPress={()=>{}} style={{ marginRight: 16 }} ><IconSymbol size={28} name="gear" color={tintColor} /></Pressable> }} />
+        <Stack.Screen
+          name="(tabs)"
+          options={{
+            title: 'ToDos',
+              headerRight: ({ tintColor }) => (
+              <Pressable onPress={() => {}} style={{ marginRight: 16 }}>
+                <IconSymbol size={28} name="gear" color={tintColor} />
+              </Pressable>
+            ),
+          }}
+        />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
       <StatusBar style="auto" />
