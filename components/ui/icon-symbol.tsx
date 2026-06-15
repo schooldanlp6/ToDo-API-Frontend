@@ -20,7 +20,13 @@ const MAPPING = {
   'list.bullet': 'format-list-bulleted',
   'text.badge.checkmark': 'checklist',
   'magnifyingglass': 'search',
-  'gear': 'settings'
+  'gear': 'settings',
+  'plus': 'add',
+  'pencil': 'edit',
+  'trash': 'delete',
+  'xmark': 'close',
+  'square': 'check-box-outline-blank',
+  'checkmark.square.fill': 'check-box'
 } as IconMapping;
 
 /**
