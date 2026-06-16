@@ -95,4 +95,3 @@ The backend must therefore:
 
 - add offline support
 - fix the API implementation
-claude --resume 80bf821d-1c4b-4d96-b266-8f6abca2a1a4

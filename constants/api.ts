@@ -53,10 +53,27 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
 }
 
 // Endpoint paths kept in one place so screens don't hardcode strings.
+/*
+## API Docs
+- `GET /todos` -> Alle Todos eines Nutzers (session ID bzw Cookie as header)
+- `GET /todos/completed` -> Alle erledigten Todos eines Nutzers (session ID bzw Cookie as header)
+- `GET /todos/<id>` -> Ein bestimmtes Todo per id anfragen (session ID bzw Cookie as header)
+- `PATCH /todos/<id>` -> Ein bestimmtes Todo per id editieren (session bzw Cookie ID as header)
+- `POST /todo` -> Ein bestimmtes Todo erstellen (session ID bzw Cookie as header)
+- `POST /user/sign-in` -> user singup (username: , password, ) -> expects: session cookie
+
+Header für alle Todo Requests:
+```
+Authorization: Bearer <cookie>
+```
+*/
+
 export const endpoints = {
   todos: '/todos',
+
   todo: (id: string | number) => `/todos/${id}`,
-  toggleTodo: (id: string | number) => `/todos/${id}/toggle`,
-  login: '/login',
-  signup: '/signup',
+  toggleTodo: (id: string | number) => `/todos/${id}`,
+  getCompletedTodo: (id: string | number) => `/todos/${id}/completed`,
+  login: '/user/sign-in',
+  signup: '/user/sign-in',
 } as const;
