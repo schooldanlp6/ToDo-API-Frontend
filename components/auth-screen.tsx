@@ -4,10 +4,8 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
+import { apiUrl, endpoints } from '@/constants/api';
 import { useThemeColor } from '@/hooks/use-theme-color';
-
-// TODO: replace with real API endpoint (same placeholder convention as todo-list-screen)
-const API_URL = 'TODO';
 
 // Debug-only backdoor: these credentials always authenticate without hitting the API.
 // TODO: remove before shipping to production.
@@ -40,15 +38,16 @@ export function AuthScreen({ onAuthenticated }: Props) {
       setError('Enter your email and password');
       return;
     }
-    // Debug backdoor: skip the API entirely for the hardcoded test user
+    // Debug backdoor: skip the API entirely for the hardcoded test user.
+    // Hand back a fake token so the session persists just like a real login.
     if (email.trim() === TEST_USER.email && password === TEST_USER.password) {
-      onAuthenticated?.({ user: TEST_USER.email, test: true });
+      onAuthenticated?.({ user: TEST_USER.email, test: true, token: 'test-token' });
       return;
     }
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_URL}/${mode}`, {
+      const res = await fetch(apiUrl(mode === 'signup' ? endpoints.signup : endpoints.login), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),

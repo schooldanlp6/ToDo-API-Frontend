@@ -6,9 +6,7 @@ import { AddTodoBar } from '@/components/add-todo-bar';
 import { SearchBar } from '@/components/search-bar';
 import { ThemedText } from '@/components/themed-text';
 import { TodoRow, type Todo } from '@/components/todo-row';
-
-// TODO: replace with real API endpoint
-const API_URL = 'TODO';
+import { apiFetch, endpoints } from '@/constants/api';
 
 type Props = {
   // 'inbox' holds the unsorted todos that haven't been moved to ToDo/Done yet
@@ -34,7 +32,7 @@ export function TodoListScreen({ status, heading, addMode, searchable = true }: 
       try {
         const params = new URLSearchParams({ status });
         if (query.trim()) params.set('q', query.trim());
-        const res = await fetch(`${API_URL}?${params}`, { signal });
+        const res = await apiFetch(`${endpoints.todos}?${params}`, { signal });
         if (!res.ok) throw new Error(`Request failed (${res.status})`);
         const data = (await res.json()) as Todo[];
         // items in the Done list are done by default if the API doesn't say otherwise
@@ -66,7 +64,7 @@ export function TodoListScreen({ status, heading, addMode, searchable = true }: 
   const handleAdd = useCallback(
     async (title: string) => {
       try {
-        const res = await fetch(API_URL, {
+        const res = await apiFetch(endpoints.todos, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ title, status }),
@@ -83,19 +81,19 @@ export function TodoListScreen({ status, heading, addMode, searchable = true }: 
   // Flip a todo's done state. Update the UI immediately, then sync to the API.
   const handleToggle = useCallback((id: Todo['id']) => {
     setItems((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
-    fetch(`${API_URL}/${id}/toggle`, { method: 'POST' }).catch(() => {});
+    apiFetch(endpoints.toggleTodo(id), { method: 'POST' }).catch(() => {});
   }, []);
 
   // Remove a todo. Drop it from the list straight away, then tell the API.
   const handleDelete = useCallback((id: Todo['id']) => {
     setItems((prev) => prev.filter((t) => t.id !== id));
-    fetch(`${API_URL}/${id}`, { method: 'DELETE' }).catch(() => {});
+    apiFetch(endpoints.todo(id), { method: 'DELETE' }).catch(() => {});
   }, []);
 
   // Rename a todo from inline editing. Show the new title at once, then save it.
   const handleSave = useCallback((id: Todo['id'], title: string) => {
     setItems((prev) => prev.map((t) => (t.id === id ? { ...t, title } : t)));
-    fetch(`${API_URL}/${id}`, {
+    apiFetch(endpoints.todo(id), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title }),
