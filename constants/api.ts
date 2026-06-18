@@ -75,5 +75,5 @@ export const endpoints = {
   toggleTodo: (id: string | number) => `/todos/${id}`,
   getCompletedTodo: (id: string | number) => `/todos/${id}/completed`,
   login: '/user/sign-in',
-  signup: '/user/sign-in',
+  signup: '/user/sign-up',
 } as const;
