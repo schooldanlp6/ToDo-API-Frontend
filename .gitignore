@@ -44,3 +44,6 @@ app-example
 /android
 
 stuff.md
+
+# Stuff that is not required to sync
+bun.lock
