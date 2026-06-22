@@ -76,4 +76,5 @@ export const endpoints = {
   getCompletedTodo: (id: string | number) => `/todos/${id}/completed`,
   login: '/user/sign-in',
   signup: '/user/sign-up',
+  changePassword: '/user/change-password',
 } as const;

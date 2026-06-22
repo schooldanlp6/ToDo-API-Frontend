@@ -68,6 +68,7 @@ function RootStack() {
           />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
           <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+          <Stack.Screen name="change-password" options={{ title: 'Change password' }} />
         </Stack.Protected>
 
         {/* Auth route: only reachable while signed out */}
