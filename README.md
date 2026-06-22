@@ -95,3 +95,4 @@ The backend must therefore:
 
 - add offline support
 - fix the API implementation
+- make it easily themable
